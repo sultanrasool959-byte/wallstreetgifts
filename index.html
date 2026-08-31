@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Site Audit — Wall Street Gifts LLC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink:#0E1A2B;
+    --panel:#16233A;
+    --cream:#F3EEE2;
+    --paper:#FBF8F1;
+    --brass:#BF9A3F;
+    --brass-bright:#D9B65C;
+    --bear:#8B3A3A;
+    --bull:#3F6B4F;
+    --charcoal:#1C1C1C;
+    --line:rgba(191,154,63,0.28);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+  }
+
+  code, .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .wrap{max-width:980px; margin:0 auto; padding:0 32px;}
+
+  /* ============ MASTHEAD ============ */
+  .masthead{ padding:72px 0 48px; border-bottom:1px solid var(--line); }
+  .masthead .kicker{
+    font-size:13px; color:var(--brass-bright); margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .masthead .kicker::before{ content:""; width:22px; height:1px; background:var(--brass-bright); display:inline-block; }
+  .masthead h1{
+    font-size:clamp(32px, 4.6vw, 50px); line-height:1.1; color:var(--paper); max-width:17ch;
+  }
+  .masthead h1 em{ font-style:italic; color:var(--brass-bright); }
+  .masthead p.sub{ margin-top:20px; max-width:58ch; color:rgba(243,238,226,0.72); font-size:16px; }
+
+  .method{
+    margin-top:32px;
+    font-size:13px;
+    color:rgba(243,238,226,0.5);
+    border-left:2px solid var(--brass);
+    padding-left:14px;
+    max-width:60ch;
+  }
+
+  .snapshot{ margin-top:40px; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
+  .snapshot .cell{ padding:18px 20px 0 0; border-right:1px solid var(--line); }
+  .snapshot .cell:last-child{ border-right:none; }
+  .snapshot .num{ font-family:'Playfair Display',serif; font-size:24px; color:var(--brass-bright); }
+  .snapshot .label{ font-size:12.5px; color:rgba(243,238,226,0.6); margin-top:4px; }
+
+  @media (max-width:680px){
+    .snapshot{grid-template-columns:repeat(2,1fr); row-gap:20px;}
+    .snapshot .cell:nth-child(2){border-right:none;}
+  }
+
+  /* ============ SECTION ============ */
+  .section{padding:60px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:32px; gap:20px;
+  }
+  .section-head h2{ font-size:27px; color:var(--paper); }
+  .section-head .tag{ font-size:12.5px; color:var(--brass-bright); white-space:nowrap; }
+
+  /* ============ DIAGNOSIS ============ */
+  .ledger{ background:var(--paper); color:var(--charcoal); border-radius:2px; padding:36px 36px 8px; }
+  .ledger .section-head{ border-bottom-color:rgba(28,28,28,0.15); }
+  .ledger .section-head h2{ color:var(--charcoal); }
+  .ledger .section-head .tag{ color:var(--bear); }
+
+  .finding{
+    display:grid; grid-template-columns:34px 1fr; gap:18px;
+    padding:22px 0; border-bottom:1px solid rgba(28,28,28,0.12);
+  }
+  .finding:last-child{ border-bottom:none; }
+  .finding .mark{ font-family:'Playfair Display',serif; font-style:italic; font-size:21px; color:var(--bear); }
+  .finding h3{ font-size:16.5px; color:var(--charcoal); margin-bottom:6px; }
+  .finding p{ font-size:14px; color:rgba(28,28,28,0.72); max-width:66ch; }
+  .finding .evidence{
+    margin-top:10px; font-size:12.5px; color:rgba(28,28,28,0.6);
+    background:rgba(139,58,58,0.06); border-left:2px solid var(--bear);
+    padding:8px 12px;
+  }
+  .finding .evidence .mono{ color:var(--bear); }
+  .finding .tags{ margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+  .finding .pill{
+    font-size:11.5px; padding:3px 10px; border-radius:20px; border:1px solid rgba(28,28,28,0.2);
+    color:rgba(28,28,28,0.65);
+  }
+  .finding .pill.hi{ border-color:rgba(139,58,58,0.4); color:var(--bear); }
+  .finding .pill.quick{ border-color:rgba(63,107,79,0.4); color:var(--bull); }
+
+  /* ============ WHAT'S ALREADY WORKING ============ */
+  .strength{
+    display:grid; grid-template-columns:34px 1fr; gap:18px;
+    padding:18px 0; border-bottom:1px solid rgba(243,238,226,0.1);
+  }
+  .strength:last-child{border-bottom:none;}
+  .strength .mark{ font-family:'Playfair Display',serif; font-style:italic; font-size:19px; color:var(--bull); }
+  .strength h3{ font-size:15.5px; color:var(--paper); margin-bottom:4px; }
+  .strength p{ font-size:13.5px; color:rgba(243,238,226,0.65); max-width:66ch; }
+
+  /* ============ TOGGLE / OPPORTUNITY ============ */
+  .toggle-row{ display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap; }
+  .toggle-row button{
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:600; background:transparent;
+    border:1px solid var(--line); color:rgba(243,238,226,0.65); padding:10px 16px;
+    border-radius:999px; cursor:pointer; transition:all .2s ease;
+  }
+  .toggle-row button.active{ background:var(--brass); border-color:var(--brass); color:var(--ink); }
+
+  .panel{ display:none; }
+  .panel.active{ display:grid; }
+  .panel{ grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  .panel .col{ padding:26px; }
+  .panel .col + .col{ border-left:1px solid var(--line); }
+  .panel .col h4{ font-size:12px; color:var(--brass-bright); margin-bottom:14px; letter-spacing:0.02em; }
+  .panel .col ul{ list-style:none; }
+  .panel .col li{ font-size:14px; padding:9px 0; border-bottom:1px solid rgba(191,154,63,0.14); color:rgba(243,238,226,0.82); }
+  .panel .col li:last-child{ border-bottom:none; }
+
+  @media (max-width:680px){
+    .panel{grid-template-columns:1fr;}
+    .panel .col + .col{border-left:none; border-top:1px solid var(--line);}
+  }
+
+  /* ============ ROADMAP ============ */
+  .roadmap{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  .roadmap .col{ background:var(--panel); padding:24px; }
+  .roadmap .col h4{ font-size:13px; color:var(--brass-bright); margin-bottom:4px; }
+  .roadmap .col .sub{ font-size:12px; color:rgba(243,238,226,0.45); margin-bottom:16px; }
+  .roadmap .col ul{ list-style:none; }
+  .roadmap .col li{ font-size:13.5px; padding:10px 0; border-top:1px solid rgba(191,154,63,0.14); color:rgba(243,238,226,0.82); }
+  .roadmap .col li:first-child{ border-top:none; }
+
+  @media (max-width:780px){ .roadmap{grid-template-columns:1fr;} }
+
+  /* ============ MOCKUP ============ */
+  .vision{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:0;
+    display:grid; grid-template-columns:1fr 1.1fr; overflow:hidden;
+  }
+  .vision .copy{ padding:32px; }
+  .vision .copy h3{ color:var(--paper); font-size:21px; margin-bottom:12px; }
+  .vision .copy p{ color:rgba(243,238,226,0.72); font-size:14px; margin-bottom:12px; }
+  .vision .mock{ background:var(--paper); color:var(--charcoal); padding:0; }
+  .vision .mock .chrome{
+    background:#E7E1D2; padding:8px 12px; display:flex; gap:6px; align-items:center;
+  }
+  .vision .mock .chrome span{ width:8px; height:8px; border-radius:50%; background:rgba(28,28,28,0.2); }
+  .vision .mock .body{ padding:20px; }
+  .vision .mock .hero{
+    background:linear-gradient(135deg, rgba(191,154,63,0.18), rgba(63,107,79,0.14));
+    border-radius:3px; padding:16px; margin-bottom:14px;
+  }
+  .vision .mock .hero .h{ font-family:'Playfair Display',serif; font-size:15px; margin-bottom:4px; }
+  .vision .mock .hero .s{ font-size:11px; color:rgba(28,28,28,0.6); }
+  .vision .mock .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .vision .mock .grid3 div{
+    aspect-ratio:1; background:#EFE9DA; border-radius:2px; display:flex; flex-direction:column;
+    justify-content:flex-end; padding:6px; font-size:10px; color:rgba(28,28,28,0.6);
+  }
+
+  @media (max-width:680px){ .vision{grid-template-columns:1fr;} }
+
+  /* ============ CTA ============ */
+  .cta{ padding:60px 0 88px; border-top:1px solid var(--line); }
+  .cta h2{ font-size:30px; color:var(--paper); max-width:18ch; margin-bottom:16px; }
+  .cta p{ color:rgba(243,238,226,0.72); max-width:56ch; margin-bottom:26px; font-size:15px; }
+  .cta .btn{
+    display:inline-block; background:var(--brass); color:var(--ink); font-weight:600;
+    font-size:14px; padding:14px 26px; border-radius:4px; text-decoration:none;
+  }
+  .cta .fine{ margin-top:22px; font-size:12px; color:rgba(243,238,226,0.45); max-width:60ch; }
+</style>
+</head>
+<body>
+
+<div class="wrap masthead">
+  <div class="kicker">PREPARED FOR WALL STREET GIFTS LLC — WALLSTREETGIFTS.COM</div>
+  <h1>The store is stronger than the <em>site</em> lets it be</h1>
+  <p class="sub">A structural audit built from what's actually live on wallstreetgifts.com today — the platform it runs on, the copy on its product pages, and the paths a shopper has to take to buy.</p>
+
+  <div class="snapshot">
+    <div class="cell"><div class="num">1,000+</div><div class="label">SKUs across sculptures, banks & awards</div></div>
+    <div class="cell"><div class="num">$19.95–$229.95</div><div class="label">price range, no bundling between them</div></div>
+    <div class="cell"><div class="num">80</div><div class="label">piggy bank colors, no live preview</div></div>
+    <div class="cell"><div class="num">Magento</div><div class="label">platform, running 2010s-era UX defaults</div></div>
+  </div>
+
+  <div class="method">Method: this audit is built from wallstreetgifts.com's own indexed pages, URLs, meta tags, and product copy — not a login-gated backend view. Anything we couldn't verify directly (checkout conversion, load-time metrics, analytics) is flagged as an assumption to confirm on the call, not stated as fact.</div>
+</div>
+
+<div class="wrap section">
+  <div class="ledger">
+    <div class="section-head">
+      <h2>The diagnosis</h2>
+      <div class="tag">SIX VERIFIED FINDINGS</div>
+    </div>
+
+    <div class="finding">
+      <div class="mark">1</div>
+      <div>
+        <h3>Two homepages, competing with each other in search</h3>
+        <p>wallstreetgifts.com/ and wallstreetgifts.com/home currently serve the same page with the title tag reordered between them. To Google that reads as duplicate content, splitting whatever ranking strength the homepage has between two URLs instead of one.</p>
+        <div class="evidence">Confirmed via indexed page titles: both <span class="mono">/</span> and <span class="mono">/home</span> return "Unique Wall Street Gifts – Exclusive &amp; Personalized" content, reversed.</div>
+        <div class="tags"><span class="pill quick">Quick win</span><span class="pill">Technical SEO</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="mark">2</div>
+      <div>
+        <h3>Filter and AMP URLs are built for machines, not for sharing or ranking</h3>
+        <p>Browsing horses or sculptures by price or sort order produces URLs several hundred characters long, carrying every filter combination in the address bar — including on the AMP versions of those pages, which are supposed to be the clean, fast alternative.</p>
+        <div class="evidence">Example live URL: <span class="mono">/horses.html?cat=72&price=40-80,120-6999.96,0-40,80-120,200-,80-,40-&product_list_dir=desc...</span></div>
+        <div class="tags"><span class="pill hi">High impact</span><span class="pill">Technical SEO</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="mark">3</div>
+      <div>
+        <h3>Genuinely good product writing, undercut by proofreading gaps</h3>
+        <p>The horse and sculpture descriptions are the site's best marketing asset — specific, warm, full of real trivia a gift buyer will enjoy reading. But typos and merged words survive in live copy, which reads as rushed on pages meant to justify a $100–230 purchase.</p>
+        <div class="evidence">Examples found live: "naturing" in place of "nurturing"; "electroplatedwith" run together as one word; inconsistent spacing mid-sentence.</div>
+        <div class="tags"><span class="pill quick">Quick win</span><span class="pill">Content</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="mark">4</div>
+      <div>
+        <h3>An AI personalization tool exists — and it's nearly invisible</h3>
+        <p>Some product pages mention an "AI app" for designing a custom plaque, which is a genuinely modern, differentiating feature most gift competitors don't have. But it only surfaces as a small in-page instruction on certain products, with no consistent presentation, naming, or homepage visibility.</p>
+        <div class="evidence">Live copy: "Click on PERSONALIZE button to use our AI app to create a plaque" — appears on some horse sculpture pages, not standardized elsewhere.</div>
+        <div class="tags"><span class="pill hi">High impact</span><span class="pill">Merchandising</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="mark">5</div>
+      <div>
+        <h3>Interface built for 2012-era desktop comparison shopping</h3>
+        <p>"Add to Compare" next to every product, "Shop By" layered filters, and position-based sort options are default Magento patterns from an era when shoppers built spec comparisons across browser tabs. For a gift purchase — usually decided in one sitting, often on a phone — this adds clicks without adding confidence.</p>
+        <div class="evidence">Present on every category page: Compare, Shop By, Shopping Options, Sort By: Position/Product Name/Price.</div>
+        <div class="tags"><span class="pill">UX</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="mark">6</div>
+      <div>
+        <h3>A wide price range with nothing to move shoppers up it</h3>
+        <p>Products span $19.95 baby banks to $229.95 jockey statues, but nothing on a product page nudges a $25 piggy bank buyer toward a $50 personalized version, or a single-item buyer toward a small corporate order. That's margin left on the table on every visit, not just a design gap.</p>
+        <div class="tags"><span class="pill">Merchandising</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="wrap section">
+  <div class="section-head">
+    <h2>What's already working</h2>
+    <div class="tag">KEEP, DON'T REBUILD</div>
+  </div>
+
+  <div class="strength">
+    <div class="mark">✓</div>
+    <div>
+      <h3>The storytelling instinct is real</h3>
+      <p>Product pages don't just describe dimensions — they tell you the Tennessee Walking Horse has a famously calm temperament, or that Nevada has 31,000 wild horses. That's the kind of detail that makes a gift feel considered, and it should be the anchor of the redesign, not replaced by generic ecommerce copy.</p>
+    </div>
+  </div>
+  <div class="strength">
+    <div class="mark">✓</div>
+    <div>
+      <h3>No sales tax, clearly stated</h3>
+      <p>A concrete, simple trust signal already live on the site — the kind of detail that should sit above the fold, not compete for space with five equal-weight categories.</p>
+    </div>
+  </div>
+  <div class="strength">
+    <div class="mark">✓</div>
+    <div>
+      <h3>A BBB profile and years in business</h3>
+      <p>Wall Street Gifts is a listed, established business in Derry, NH — real infrastructure most competitors in this space don't bother building. It's just not doing any persuasion work on the site yet.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <div class="section-head">
+    <h2>Today vs. rebuilt</h2>
+    <div class="tag">SIDE BY SIDE</div>
+  </div>
+
+  <div class="toggle-row">
+    <button class="active" onclick="showPanel(event,'seo')">Technical & SEO</button>
+    <button onclick="showPanel(event,'nav')">Navigation & personalization</button>
+    <button onclick="showPanel(event,'trust')">Trust & merchandising</button>
+  </div>
+
+  <div class="panel active" id="panel-seo">
+    <div class="col">
+      <h4>TODAY</h4>
+      <ul>
+        <li>Two indexable homepage URLs, same content</li>
+        <li>Filter URLs hundreds of characters long</li>
+        <li>AMP pages inherit full filter strings</li>
+        <li>Same meta description reused across many pages</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>REBUILT</h4>
+      <ul>
+        <li>One canonical homepage URL, properly redirected</li>
+        <li>Clean, filtered browsing with canonical tags</li>
+        <li>AMP (or modern fast-page equivalent) served clean</li>
+        <li>Unique title and description per page, written for search intent</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-nav">
+    <div class="col">
+      <h4>TODAY</h4>
+      <ul>
+        <li>Personalization instructions buried in body text</li>
+        <li>"AI plaque" tool inconsistently mentioned</li>
+        <li>80 piggy bank colors selected via filter, not preview</li>
+        <li>Five equal categories, no occasion-based entry point</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>REBUILT</h4>
+      <ul>
+        <li>One consistent "Personalize this" flow on every eligible product</li>
+        <li>The AI plaque designer named, explained, and promoted as a feature</li>
+        <li>Color chosen with a live visual swatch on the product photo</li>
+        <li>Homepage opens with "gift for a trader / grad / the office"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-trust">
+    <div class="col">
+      <h4>TODAY</h4>
+      <ul>
+        <li>No sales tax line, present but low visibility</li>
+        <li>BBB listing and 9+ years unused as trust signals</li>
+        <li>No cross-sell between price tiers</li>
+        <li>"Add to Compare" clutter with no clear payoff</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>REBUILT</h4>
+      <ul>
+        <li>Trust line and years-in-business surfaced near the top</li>
+        <li>BBB badge and story featured for corporate/bulk buyers</li>
+        <li>"Complete the gift" prompts pairing banks with plaques, sets</li>
+        <li>Compare removed in favor of a faster single-decision path</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <div class="section-head">
+    <h2>The roadmap</h2>
+    <div class="tag">SEQUENCED BY EFFORT</div>
+  </div>
+
+  <div class="roadmap">
+    <div class="col">
+      <h4>Quick wins</h4>
+      <div class="sub">Days, not weeks</div>
+      <ul>
+        <li>Redirect /home into a single canonical /</li>
+        <li>Proofread and fix live copy typos</li>
+        <li>Write unique meta titles/descriptions per top category</li>
+        <li>Move the no-sales-tax line above the fold</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Near term</h4>
+      <div class="sub">The redesign itself</div>
+      <ul>
+        <li>Occasion-based homepage entry points</li>
+        <li>Standardized, named personalization flow</li>
+        <li>Clean, canonical filtered browsing (no raw query strings)</li>
+        <li>Mobile-first product pages with inline color choice</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Compounding</h4>
+      <div class="sub">Keeps paying off</div>
+      <ul>
+        <li>Cross-sell prompts between price tiers</li>
+        <li>BBB and heritage story featured for corporate orders</li>
+        <li>AI plaque tool promoted as a headline differentiator</li>
+        <li>Refreshed, active social presence tied to the new site</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <div class="section-head">
+    <h2>What we'd build first</h2>
+    <div class="tag">PREVIEW CONCEPT</div>
+  </div>
+
+  <div class="vision">
+    <div class="copy">
+      <h3>One homepage, three ways in</h3>
+      <p>Instead of five equal categories and a duplicate homepage, the rebuilt homepage opens with occasion-based entry points, with the AI-personalized plaque tool called out as the reason to buy here instead of anywhere else.</p>
+      <p>Every category and filter page collapses to one clean, canonical URL — so the SEO strength currently split across duplicate pages consolidates onto pages actually built to rank.</p>
+    </div>
+    <div class="mock">
+      <div class="chrome"><span></span><span></span><span></span></div>
+      <div class="body">
+        <div class="hero">
+          <div class="h">Personalize a plaque with our AI designer</div>
+          <div class="s">wallstreetgifts.com</div>
+        </div>
+        <div class="grid3">
+          <div>For traders</div>
+          <div>For grads</div>
+          <div>For the office</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap cta">
+  <h2>Ready to see it live on a preview link?</h2>
+  <p>We can put the rebuilt homepage, one category page, and the standardized personalization flow on a private preview URL — nothing changes on your current site until you've seen it.</p>
+  <a class="btn" href="mailto:gloria@wallstreetgifts.com">Send me the full preview</a>
+  <div class="fine">This audit is built from publicly indexed pages, URLs, and copy on wallstreetgifts.com as of August 2026. It does not include backend analytics, load-time testing, or checkout data — those would be confirmed together before any build begins.</div>
+</div>
+
+<script>
+  function showPanel(evt, id){
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.toggle-row button').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    evt.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
